@@ -1,7 +1,9 @@
 import pytest
 from py_ai.core import summarize_file
 from pathlib import Path
-
+import pymupdf
+from pandas.errors import EmptyDataError
+from cv2 import error as Cv2Error
 
 PDF_FILE = Path("test_input/test.pdf")
 CSV_FILE = Path("test_input/test.xlsx")
@@ -35,3 +37,32 @@ def test_unsupported_file():
             summarize_file(unsupported_file)
     finally:
         unsupported_file.unlink()  # clean up
+
+
+EMPTY_PDF = Path("test_input/empty.pdf")
+EMPTY_XLSX = Path("test_input/empty.xlsx")
+EMPTY_CSV= Path("test_input/empty.csv")
+EMPTY_PNG = Path("test_input/empty.png")
+
+empty_test_cases = [
+    (EMPTY_PDF, pymupdf.EmptyFileError),
+    (EMPTY_XLSX, Exception),
+    (EMPTY_CSV, EmptyDataError),
+    (EMPTY_PNG, Cv2Error)
+]
+
+@pytest.mark.parametrize("empty_file_path, expected_error", empty_test_cases)
+def test_summarize_empty_file(empty_file_path, expected_error):
+    """
+    Test that summarize_file handles an empty file gracefully
+    by raising the appropriate error (per issue #3, task 1).
+    """
+    empty_file_path.touch()
+
+    try:
+        with pytest.raises(expected_error):
+            summarize_file(empty_file_path)
+    finally:
+        empty_file_path.unlink()
+
+
