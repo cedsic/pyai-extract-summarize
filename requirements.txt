@@ -7,6 +7,7 @@ h11==0.16.0
 httpcore==1.0.9
 httpx==0.28.1
 idna==3.11
+iniconfig==2.3.0
 jiter==0.12.0
 numpy==2.2.6
 openai==2.8.0
@@ -15,11 +16,14 @@ openpyxl==3.1.5
 packaging==25.0
 pandas==2.3.3
 pillow==12.0.0
--e git+https://github.com/cedsic/pyai-extract-summarize.git@04e9d947f9e5bb57c7e4ec586776d2326c2a62a0#egg=pyai_extract_summarize
+pluggy==1.6.0
+-e git+ssh://git@github.com/cedsic/pyai-extract-summarize.git@336c2169f9bc6e1aa872f4264e2f2f3a919b7915#egg=pyai_extract_summarize
 pydantic==2.12.4
 pydantic_core==2.41.5
+Pygments==2.19.2
 PyMuPDF==1.26.6
 pytesseract==0.3.13
+pytest==9.0.1
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.1
 pytz==2025.2
